@@ -11,7 +11,7 @@ cd python-recipes/parallel-smolagents-search
 uv run --locked tool.py \
   "Find the release announcement and official documentation for Python 3.13." \
   "Python 3.13 release announcement" \
-  "site:python.org Python 3.13 whats new"
+  "Python 3.13 interactive interpreter"
 ```
 
 The result includes clickable source URLs and excerpts. You can run this check without a model. Anonymous search is [rate-limited](https://docs.parallel.ai/integrations/mcp/quickstart#authentication).
@@ -37,6 +37,33 @@ print(answer)
 ```
 
 `ParallelSearchTool` opens a Streamable HTTP session for each call and exposes only Parallel's `web_search`. The objective tells search what to find. The query lines supply short keywords for retrieval. The tool keeps the source URLs and excerpts together in its Markdown output.
+
+## Read a page after search
+
+If an excerpt leaves a question open, use `web_fetch` to read the source. The built-in `MCPClient` can load both tools without a Parallel key. From this directory, run the example with `uv run --locked --with 'smolagents[mcp]==1.26.0' python`. It uses the recipe’s MCP 1.x dependency.
+
+```python
+from smolagents import MCPClient
+
+server = {
+    "url": "https://mcp.parallel.ai/mcp?tools=web_search,web_fetch",
+    "transport": "streamable-http",
+}
+with MCPClient(server, structured_output=True) as tools:
+    by_name = {tool.name: tool for tool in tools}
+    hits = by_name["web_search"](
+        objective="Find the Python proposal for inline script metadata.",
+        search_queries=["PEP 723 inline script metadata"],
+    )
+    if hits["results"]:
+        page = by_name["web_fetch"](
+            urls=[hits["results"][0]["url"]],
+            objective="Which delimiters mark the start and end of the metadata?",
+        )
+        print(page["results"] or page["errors"])
+```
+
+To let an agent choose when to fetch, pass `tools` to `ToolCallingAgent` and run it inside the `with` block so the connection stays open.
 
 ## Verify locally
 
