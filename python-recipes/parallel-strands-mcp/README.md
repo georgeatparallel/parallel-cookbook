@@ -1,7 +1,7 @@
 # Web Search with Strands Agents
 
 Connect a Python Strands agent to Parallel MCP so it can find sources and read
-them. The example finds Python's proposal for inline script metadata and fetches
+them. The example finds Python’s specification for inline script metadata and fetches
 the top result.
 
 ## Quick start
@@ -32,7 +32,7 @@ from search_and_fetch import parallel_client
 
 agent = Agent(tools=[parallel_client()])
 agent(
-    "Use web_search to find the official Python proposal for inline script "
+    "Use web_search to find the official Python specification for inline script "
     "metadata. Use web_fetch to read it, then explain how the metadata is "
     "delimited and cite the source URL."
 )
@@ -44,7 +44,8 @@ PY
 - The SDK's `MCPClient` connects to `https://mcp.parallel.ai/mcp` over Streamable
   HTTP. The tool filter exposes `web_search` and `web_fetch` to the agent.
 - `web_search` takes an objective and short keyword queries. The script passes
-  the first result's URL to `web_fetch` for page excerpts.
+  the first result’s URL and the same queries to `web_fetch` for page excerpts.
+  Without a key, it also reuses the search session ID.
 - Parallel MCP allows anonymous calls at lower rate limits. If you set
   `PARALLEL_API_KEY`, the client sends it as a Bearer token, and calls use your
   account's limits and pricing.
