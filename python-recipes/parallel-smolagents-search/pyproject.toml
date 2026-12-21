@@ -6,7 +6,7 @@ requires-python = ">=3.11"
 dependencies = [
     "anyio>=4,<5",
     "mcp>=1.30,<2",
-    "smolagents==1.26.0",
+    "smolagents==1.26.1",
 ]
 
 [tool.uv]
