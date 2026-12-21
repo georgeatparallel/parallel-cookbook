@@ -51,13 +51,16 @@ server = {
 }
 with MCPClient(server, structured_output=True) as tools:
     by_name = {tool.name: tool for tool in tools}
+    queries = ["PEP 723 inline script metadata", "Python script dependency metadata"]
     hits = by_name["web_search"](
         objective="Find the Python proposal for inline script metadata.",
-        search_queries=["PEP 723 inline script metadata"],
+        search_queries=queries,
     )
     if hits["results"]:
         page = by_name["web_fetch"](
             urls=[hits["results"][0]["url"]],
+            search_queries=queries,
+            session_id=hits["session_id"],
             objective="Which delimiters mark the start and end of the metadata?",
         )
         print(page["results"] or page["errors"])
