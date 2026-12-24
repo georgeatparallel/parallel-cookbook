@@ -15,7 +15,7 @@ def parallel_client() -> MCPClient:
     )
 
 
-def first_result(client: MCPClient, tool: str, arguments: dict) -> dict:
+def call_with_results(client: MCPClient, tool: str, arguments: dict) -> dict:
     result = client.call_tool_sync(tool_use_id=tool, name=tool, arguments=arguments)
     text = next((block["text"] for block in result["content"] if "text" in block), "")
     if result["status"] != "success":
@@ -28,7 +28,7 @@ def first_result(client: MCPClient, tool: str, arguments: dict) -> dict:
     if not payload.get("results"):
         detail = payload.get("errors") or "Try adjusting the query or URL."
         raise SystemExit(f"{tool} returned no results: {detail}")
-    return payload["results"][0]
+    return payload
 
 
 def main() -> None:
@@ -39,22 +39,23 @@ def main() -> None:
             raise SystemExit(f"Missing MCP tools: {', '.join(sorted(missing))}")
         print(f"Connected tools: {', '.join(sorted(available))}")
 
-        source = first_result(
+        queries = ["PEP 723 inline script metadata", "Python script dependencies PEP 723"]
+        search = call_with_results(
             client,
             "web_search",
             {
-                "objective": "Find the official Python proposal for inline script metadata.",
-                "search_queries": ["site:peps.python.org PEP 723 inline script metadata"],
+                "objective": "Find the official specification for Python inline script metadata.",
+                "search_queries": queries,
             },
         )
-        page = first_result(
-            client,
-            "web_fetch",
-            {
-                "urls": [source["url"]],
-                "objective": "Read the section that defines the script metadata block delimiters.",
-            },
-        )
+        fetch = {
+            "urls": [search["results"][0]["url"]],
+            "objective": "Find the opening and closing lines of the script metadata block.",
+            "search_queries": queries,
+        }
+        if not os.environ.get("PARALLEL_API_KEY") and search.get("session_id"):
+            fetch["session_id"] = search["session_id"]
+        page = call_with_results(client, "web_fetch", fetch)["results"][0]
 
     print(f"\n{page['title']}\n{page['url']}")
     excerpts = page.get("excerpts", [])
