@@ -40,7 +40,7 @@ print(answer)
 
 ## Read a page after search
 
-If an excerpt leaves a question open, use `web_fetch` to read the source. The built-in `MCPClient` can load both tools without a Parallel key. From this directory, run the example with `uv run --locked --with 'smolagents[mcp]==1.26.1' python`. It uses the recipe’s MCP 1.x dependency.
+If an excerpt leaves a question open, use `web_fetch` to read the source. The built-in `MCPClient` can load both tools without a Parallel key. From this directory, run the example with `uv run --locked --with 'smolagents[mcp]==1.26.2' python`. It uses the recipe’s MCP 1.x dependency.
 
 ```python
 from smolagents import MCPClient

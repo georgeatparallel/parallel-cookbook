@@ -780,7 +780,7 @@ dependencies = [
 requires-dist = [
     { name = "anyio", specifier = ">=4,<5" },
     { name = "mcp", specifier = ">=1.30,<2" },
-    { name = "smolagents", specifier = "==1.26.1" },
+    { name = "smolagents", specifier = "==1.26.2" },
 ]
 
 [[package]]
@@ -1363,7 +1363,7 @@ wheels = [
 
 [[package]]
 name = "smolagents"
-version = "1.26.1"
+version = "1.26.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "huggingface-hub" },
@@ -1373,9 +1373,9 @@ dependencies = [
     { name = "requests" },
     { name = "rich" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/54/11/fb62fde396d485ee76cbc0bee5337d0a73378e5afe8fc6d84535a9ee33b3/smolagents-1.26.1.tar.gz", hash = "sha256:db2ae460b96d03a5f7aa3c941e8e71aff878c6a02c1bf6543ee444390b5058b3", size = 234979, upload-time = "2026-12-16T19:33:50.369Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/30/58/3f817fe8965e33c0e19672ec41d1aae29a2f2d7ff01cb3a3a07f79176d03/smolagents-1.26.2.tar.gz", hash = "sha256:8baf34cbdd2f69e5f4cfbf85f1c86083c8a6d50686b4445e869da82c37c88574", size = 239086, upload-time = "2026-12-24T09:11:51.233Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/56/99/06a387f03fa0e0ba04d99e416ad494f07801e02219cf2462404aec87fa01/smolagents-1.26.1-py3-none-any.whl", hash = "sha256:d1f3910cd3d7f12e21e62068eb308c2cf6211c8ad31bfec506cb27957cc5d2a3", size = 156111, upload-time = "2026-12-16T19:33:49.049Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/15/cd0331fc9fd25a8a06f560cb1db40817aa38c5c98507f074b62fa1415e1d/smolagents-1.26.2-py3-none-any.whl", hash = "sha256:cc6f6eb6ea2b3b0d10179c9f4db8701dea3d1cf55d8cabd700115b2733945a6c", size = 157655, upload-time = "2026-12-24T09:11:50.082Z" },
 ]
 
 [[package]]
