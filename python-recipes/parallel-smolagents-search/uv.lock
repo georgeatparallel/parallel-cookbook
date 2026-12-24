@@ -3,13 +3,13 @@ revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32'",
-    "python_full_version < '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
+    "python_full_version < '3.14' and sys_platform == 'win32'",
     "(python_full_version < '3.12' and sys_platform == 'emscripten') or (python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32')",
 ]
 
@@ -780,7 +780,7 @@ dependencies = [
 requires-dist = [
     { name = "anyio", specifier = ">=4,<5" },
     { name = "mcp", specifier = ">=1.30,<2" },
-    { name = "smolagents", specifier = "==1.26.0" },
+    { name = "smolagents", specifier = "==1.26.2" },
 ]
 
 [[package]]
@@ -1363,7 +1363,7 @@ wheels = [
 
 [[package]]
 name = "smolagents"
-version = "1.26.0"
+version = "1.26.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "huggingface-hub" },
@@ -1373,9 +1373,9 @@ dependencies = [
     { name = "requests" },
     { name = "rich" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/bd/85/3ca67bb57743434ac321821ea54cbdbf0d3dcc8d55f37199709e83141340/smolagents-1.26.0.tar.gz", hash = "sha256:4ec92313265f9cfbcabfc88e192b4bc4505f8475dc5f33dc872062fc567037bd", size = 239034, upload-time = "2026-05-29T05:08:44.732Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/30/58/3f817fe8965e33c0e19672ec41d1aae29a2f2d7ff01cb3a3a07f79176d03/smolagents-1.26.2.tar.gz", hash = "sha256:8baf34cbdd2f69e5f4cfbf85f1c86083c8a6d50686b4445e869da82c37c88574", size = 239086, upload-time = "2026-12-24T09:11:51.233Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/89/8c/72bd5edc13288e3f27d4d9c1ef65adc0a68c950ee1fc6d3be270e1110f6c/smolagents-1.26.0-py3-none-any.whl", hash = "sha256:70e1cfb1576f782da93190ee31d9bb2659e5ca4bd84fda0c412e1f20498f28b6", size = 161466, upload-time = "2026-05-29T05:08:43.28Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/15/cd0331fc9fd25a8a06f560cb1db40817aa38c5c98507f074b62fa1415e1d/smolagents-1.26.2-py3-none-any.whl", hash = "sha256:cc6f6eb6ea2b3b0d10179c9f4db8701dea3d1cf55d8cabd700115b2733945a6c", size = 157655, upload-time = "2026-12-24T09:11:50.082Z" },
 ]
 
 [[package]]
